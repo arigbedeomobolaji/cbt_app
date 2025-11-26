@@ -1,0 +1,19 @@
+### Login a user or an Admin
+POST http://localhost:3000/auth/login
+content-type: application/json
+
+{
+  "studentId": "ADMIN001",
+  "password": "admin123"
+}
+
+
+### Create a new Student
+POST http://localhost:3000/auth/register
+content-type: application/json
+
+{
+  "studentId": "STUDENT002",
+  "password": "student123",
+  "name": "Agbaja Agbu"
+}

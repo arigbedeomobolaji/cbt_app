@@ -1,0 +1,18 @@
+### Add a Question bank to the Database
+POST http://localhost:3000/question-bank/upload
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsInN0dWRlbnRJZCI6IkFETUlOMDAxIiwiaWF0IjoxNzYyODg2OTY0LCJleHAiOjE3NjMxNDYxNjR9.tZyJnYKkZjVeL7a3VPKwpBHDKzQEWQL3xZ8I7AA29Cs
+
+{
+  "title": "General Knowledge 1",
+  "courseCode": "GNS101",
+  "session": "2025/2026",
+  "semesterOrTerm": "First Semester",
+  "targetLevels": ["100L", "200L"],
+  "targetDepartments": ["ALL"],
+  "filePath": "./tmp/questions_two.csv"
+}
+
+### # Get All Question Banks
+GET http://localhost:3000/question-bank
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsInN0dWRlbnRJZCI6IkFETUlOMDAxIiwiaWF0IjoxNzYyODg2OTY0LCJleHAiOjE3NjMxNDYxNjR9.tZyJnYKkZjVeL7a3VPKwpBHDKzQEWQL3xZ8I7AA29Cs

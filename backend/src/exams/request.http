@@ -1,0 +1,34 @@
+### Create Exam to be taken by student
+POST http://localhost:3000/exam/create
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsInN0dWRlbnRJZCI6IkFETUlOMDAxIiwiaWF0IjoxNzYyODg2OTY0LCJleHAiOjE3NjMxNDYxNjR9.tZyJnYKkZjVeL7a3VPKwpBHDKzQEWQL3xZ8I7AA29Cs
+
+{
+  "title": "Physics 101 Midterm",
+  "examType": "Multiple Choice",
+  "questionBankId": 6,
+  "questionCount": 15,
+  "duration": 5,
+  "totalMarks": 15,
+  "passMark": 8,
+  "startTime": "2025-11-20T09:00:00.000Z",
+  "endTime": "2025-11-20T10:00:00.000Z",
+  "instructions": "Answer all questions.",
+  "targetLevels": ["100L"],
+  "targetDepartments": ["ALL"]
+}
+
+### Start the exam
+POST http://localhost:3000/exam/start
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsInN0dWRlbnRJZCI6IkFETUlOMDAxIiwiaWF0IjoxNzYyODg2OTY0LCJleHAiOjE3NjMxNDYxNjR9.tZyJnYKkZjVeL7a3VPKwpBHDKzQEWQL3xZ8I7AA29Cs
+
+{
+  "studentId": 101,
+  "examId": 2
+}
+
+
+### # Get All Question Banks
+GET http://localhost:3000/question-bank
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsInN0dWRlbnRJZCI6IkFETUlOMDAxIiwiaWF0IjoxNzYyODg2OTY0LCJleHAiOjE3NjMxNDYxNjR9.tZyJnYKkZjVeL7a3VPKwpBHDKzQEWQL3xZ8I7AA29Cs

@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STUDENT
+  SUPERADMIN
+}
+
+model User {
+  id         Int     @id @default(autoincrement())
+  name       String
+  studentId  String  @unique
+  email      String? @unique
+  password   String
+  role       Role    @default(STUDENT)
+  level      String? // e.g., "100L", "Post-UTME", "SS3", "Masters"
+  department String? // e.g., "Physics", "Mathematics", "Arts"
+
+  results              Result[]
+  studentExamQuestions StudentExamQuestion[]
+  questionBanks        QuestionBank[]
+}
+
+model QuestionBank {
+  id                Int      @id @default(autoincrement())
+  title             String
+  courseCode        String?
+  session           String
+  semesterOrTerm    String?
+  targetLevels      String[]
+  targetDepartments String[]
+  createdBy         Int
+  admin             User     @relation(fields: [createdBy], references: [id])
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  isArchived        Boolean  @default(false)
+
+  questions Question[]
+  exams     Exam[]
+}
+
+model Exam {
+  id                Int      @id @default(autoincrement())
+  title             String
+  examType          String // e.g., "MIDTERM", "FINAL", "POST_UTME"
+  questionBankId    Int
+  questionCount     Int
+  duration          Int
+  totalMarks        Int
+  passMark          Int?
+  startTime         DateTime
+  endTime           DateTime
+  isActive          Boolean  @default(false)
+  instructions      String?
+  targetLevels      String[]
+  targetDepartments String[]
+  createdBy         Int
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  bank                 QuestionBank          @relation(fields: [questionBankId], references: [id])
+  questions            Question[]            @relation("ExamQuestions")
+  results              Result[]
+  studentExamQuestions StudentExamQuestion[]
+}
+
+model Question {
+  id             Int      @id @default(autoincrement())
+  questionBankId Int
+  examId         Int? // optional, if question is linked to exam
+  text           String
+  options        String[]
+  correct        String
+
+  bank                 QuestionBank          @relation(fields: [questionBankId], references: [id])
+  exam                 Exam?                 @relation("ExamQuestions", fields: [examId], references: [id])
+  studentExamQuestions StudentExamQuestion[]
+}
+
+model StudentExamQuestion {
+  id         Int     @id @default(autoincrement())
+  studentId  Int
+  examId     Int
+  questionId Int
+  answer     String?
+  submitted  Boolean @default(false)
+
+  user     User     @relation(fields: [studentId], references: [id])
+  exam     Exam     @relation(fields: [examId], references: [id])
+  question Question @relation(fields: [questionId], references: [id])
+}
+
+model Result {
+  id        Int     @id @default(autoincrement())
+  userId    Int
+  examId    Int
+  score     Int
+  submitted Boolean @default(false)
+
+  user User @relation(fields: [userId], references: [id])
+  exam Exam @relation(fields: [examId], references: [id])
+
+  @@unique([userId, examId])
+}

@@ -1,0 +1,28 @@
+### Student can submit exam
+POST http://localhost:3000/student-exam/submit
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsInN0dWRlbnRJZCI6IkFETUlOMDAxIiwiaWF0IjoxNzYyODg2OTY0LCJleHAiOjE3NjMxNDYxNjR9.tZyJnYKkZjVeL7a3VPKwpBHDKzQEWQL3xZ8I7AA29Cs
+
+{
+  "studentId": 101,
+  "examId": 1,
+  "answers": [
+    { "questionId": 1, "answer": "A" },
+    { "questionId": 2, "answer": "C" }
+  ]
+}
+
+### Start the exam
+POST http://localhost:3000/exam/start
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsInN0dWRlbnRJZCI6IkFETUlOMDAxIiwiaWF0IjoxNzYyODg2OTY0LCJleHAiOjE3NjMxNDYxNjR9.tZyJnYKkZjVeL7a3VPKwpBHDKzQEWQL3xZ8I7AA29Cs
+
+{
+  "studentId": 1,
+  "examId": 2
+}
+
+
+### # Get All Question Banks
+GET http://localhost:3000/question-bank
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsInN0dWRlbnRJZCI6IkFETUlOMDAxIiwiaWF0IjoxNzYyODg2OTY0LCJleHAiOjE3NjMxNDYxNjR9.tZyJnYKkZjVeL7a3VPKwpBHDKzQEWQL3xZ8I7AA29Cs
